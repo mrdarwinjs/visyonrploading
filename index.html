@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisyonRP | Yükleniyor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Mor Tema Renkleri */
+            --primary: #a855f7;
+            --primary-glow: rgba(168, 85, 247, 0.4);
+            --bg-dark: #050505;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Arka Plan Görseli ve Animasyonu */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.85)),
+                        url('https://images.alphacoders.com/439/439211.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px);
+            transform: scale(1.1);
+            animation: backgroundMove 20s infinite alternate linear;
+        }
+
+        @keyframes backgroundMove {
+            from { transform: scale(1.1) translate(0, 0); }
+            to { transform: scale(1.2) translate(-1%, -1%); }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 15px var(--primary-glow);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #a855f7, #c084fc);
+            box-shadow: 0 0 10px var(--primary);
+            transition: width 0.4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        .music-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .music-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .info-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards ease-out;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+
+    <!-- Müzik Kontrolü -->
+    <div class="fixed top-8 right-8 z-50">
+        <button id="music-toggle-btn" onclick="toggleMusic()" class="music-btn glass px-6 py-2 rounded-full flex items-center gap-2 text-sm uppercase tracking-widest font-bold border-none cursor-pointer">
+            <span id="music-icon">🔊</span> <span id="music-text">Sesi Kapat</span>
+        </button>
+    </div>
+
+    <!-- Ana İçerik -->
+    <div class="relative z-10 w-full max-w-6xl px-8 flex flex-col items-center">
+        
+        <!-- Logo ve Başlık -->
+        <div class="text-center mb-16 info-card" style="animation-delay: 0.2s;">
+            <h1 class="text-7xl md:text-9xl font-bold glow-text tracking-tighter text-white uppercase italic">
+                Visyon<span class="text-purple-500">RP</span>
+            </h1>
+            <p class="text-xl text-gray-400 mt-4 tracking-[0.5em] font-light uppercase">Kalitenin Tek Adresi</p>
+        </div>
+
+        <!-- Bilgi Kutuları -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full mb-16">
+            
+            <div class="glass p-6 info-card" style="animation-delay: 0.4s;">
+                <h3 class="text-purple-500 font-bold mb-4 uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Sunucu Kuralları
+                </h3>
+                <ul class="text-sm text-gray-300 space-y-3">
+                    <li class="flex items-start gap-2"><span>•</span> RDM, VDM ve FailRP kesinlikle yasaktır.</li>
+                    <li class="flex items-start gap-2"><span>•</span> Rol içerisinde karakterinizi koruyun (FearRP).</li>
+                    <li class="flex items-start gap-2"><span>•</span> Diğer oyunculara karşı saygılı olun.</li>
+                    <li class="flex items-start gap-2"><span>•</span> Discord sunucumuza katılmak zorunludur.</li>
+                </ul>
+            </div>
+
+            <div class="glass p-6 info-card" style="animation-delay: 0.6s;">
+                <h3 class="text-purple-500 font-bold mb-4 uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Sunucu Hakkında
+                </h3>
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    VisyonRP, en gelişmiş sistemler ve adaletli bir yönetim anlayışıyla sizlere benzersiz bir DarkRP deneyimi sunmak için kuruldu. Şehirde kendi imparatorluğunu kur!
+                </p>
+                <div class="mt-4 pt-4 border-t border-white/5">
+                    <p class="text-xs text-gray-500 font-mono">Discord: discord.gg/visyonrp</p>
+                </div>
+            </div>
+
+            <div class="glass p-6 info-card" style="animation-delay: 0.8s;">
+                <h3 class="text-purple-500 font-bold mb-4 uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Yönetim Ekibi
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-400">Kurucu</span>
+                        <span class="text-white font-bold tracking-widest">VISYON</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-400">Yönetici</span>
+                        <span class="text-white">AdminName</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-400">Geliştirici</span>
+                        <span class="text-white">DevUser</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Yükleme Çubuğu Alanı -->
+        <div class="w-full max-w-4xl text-center info-card" style="animation-delay: 1s;">
+            <div class="flex justify-between items-end mb-2 px-1">
+                <div class="text-left">
+                    <p id="status-msg" class="text-sm text-gray-400 uppercase tracking-widest animate-pulse">Sunucuya bağlanılıyor...</p>
+                    <p id="file-msg" class="text-[10px] text-gray-500 mt-1 truncate max-w-xs italic"></p>
+                </div>
+                <div id="percentage" class="text-3xl font-bold glow-text text-purple-500">0%</div>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Standart MP3 Ses Dosyası (Autoplay aktif) -->
+    <audio id="loading-music" loop autoplay>
+        <!-- Buraya kendi .mp3 linkinizi koyun -->
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- MÜZİK KONTROLÜ ---
+        const music = document.getElementById('loading-music');
+        const musicIcon = document.getElementById('music-icon');
+        const musicText = document.getElementById('music-text');
+        
+        music.volume = 0.1; // Kısık ses seviyesi (%10)
+
+        // Tarayıcı kısıtlamalarına karşı müzik başlatma denemesi
+        window.addEventListener('load', () => {
+            music.play().catch(e => {
+                console.log("Otomatik oynatma engellendi, kullanıcı etkileşimi bekleniyor.");
+                musicIcon.innerText = "🔇";
+                musicText.innerText = "Sesi Aç";
+            });
+        });
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().catch(e => console.error("Müzik çalınamadı:", e));
+                musicIcon.innerText = "🔊";
+                musicText.innerText = "Sesi Kapat";
+            } else {
+                music.pause();
+                musicIcon.innerText = "🔇";
+                musicText.innerText = "Sesi Aç";
+            }
+        }
+
+        // --- GMOD API HOOKS ---
+        
+        function SetFilesTotal( total ) {}
+        function SetFilesNeeded( needed ) {}
+
+        function SetStatusChanged( status ) {
+            const statusEl = document.getElementById('status-msg');
+            statusEl.innerText = status;
+        }
+
+        function DownloadingFile( fileName ) {
+            const fileEl = document.getElementById('file-msg');
+            fileEl.innerText = "İndiriliyor: " + fileName;
+        }
+
+        function SetProgress( progress ) {
+            const percent = Math.floor(progress * 100);
+            document.getElementById('progress-fill').style.width = percent + '%';
+            document.getElementById('percentage').innerText = percent + '%';
+        }
+
+        // Test Modu
+        if (!window.gmod) {
+            let p = 0;
+            const interval = setInterval(() => {
+                p += 0.01;
+                SetProgress(p);
+                if (p >= 1) clearInterval(interval);
+            }, 100);
+            SetStatusChanged("Sunucu kaynakları yükleniyor...");
+            DownloadingFile("models/player/visyon_special.mdl");
+        }
+    </script>
+</body>
+</html>
